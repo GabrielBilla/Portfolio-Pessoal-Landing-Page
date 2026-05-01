@@ -1,0 +1,58 @@
+.introducao {
+  max-width: 1200px;
+  padding: 40px 20px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2fr;
+  gap: clamp(32px, 8vw, 100px);
+  align-items: center;
+}
+
+.introducao h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.125;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.introducao h1::before {
+  content: "";
+  display: block;
+  width: 130px;
+  height: 120px;
+  background-image: url("../img/deco.svg");
+  position: absolute;
+  left: -40px;
+  top: -32px;
+  z-index: -1;
+}
+
+.introducao p {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  color: #525252;
+}
+
+@media (max-width: 800px) {
+  .introducao {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .introducao img {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 500px) {
+  .introducao {
+    padding-top: 16px;
+  }
+
+  .introducao h1::before {
+    width: 70px;
+    height: 70px;
+    left: -12px;
+    top: -18px;
+    background-size: contain;
+  }
+}
